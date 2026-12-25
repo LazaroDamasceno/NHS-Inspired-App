@@ -8,6 +8,7 @@ import java.util.regex.Pattern;
 
 @Embeddable
 public record PhoneNumber(String value) {
+
     private static final Pattern PATTERN = Pattern.compile("^\\d{11}$");
 
     public PhoneNumber {

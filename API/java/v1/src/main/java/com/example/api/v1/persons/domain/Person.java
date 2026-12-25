@@ -2,6 +2,7 @@ package com.example.api.v1.persons.domain;
 
 import com.example.api.v1.persons.valueobjects.*;
 import jakarta.persistence.*;
+import org.hibernate.annotations.Audited;
 
 import java.time.Clock;
 import java.time.Instant;
@@ -10,6 +11,7 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "persons")
+@Audited
 public class Person {
 
     @Id
@@ -29,6 +31,7 @@ public class Person {
     @Column(nullable = false, unique = true)
     private Email email;
 
+    @Column(name = "birth_date", nullable = false)
     private LocalDate birthDate;
 
     @Embedded
@@ -39,6 +42,7 @@ public class Person {
     @Column(nullable = false)
     private Gender gender;
 
+    @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
     protected Person() {}

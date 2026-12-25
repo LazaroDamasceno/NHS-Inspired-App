@@ -9,6 +9,7 @@ public record FullName(
         String middleName,
         String lastName
 ) {
+
     public FullName {
         if (firstName == null || firstName.isBlank()) {
             String message = "First name is required.";

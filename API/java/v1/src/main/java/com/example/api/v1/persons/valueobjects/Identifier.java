@@ -9,6 +9,7 @@ import java.util.regex.Pattern;
 
 @Embeddable
 public record Identifier(String value) {
+
     private static final Pattern PATTERN = Pattern.compile("^[A-Z]]{2}\\d{6}[A-Z]$");
 
     public Identifier {

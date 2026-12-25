@@ -8,6 +8,7 @@ import java.util.regex.Pattern;
 
 @Embeddable
 public record Email(String value) {
+
     private static final Pattern PATTERN = Pattern.compile("""
     ^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$
     """);
