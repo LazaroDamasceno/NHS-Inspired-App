@@ -1,4 +1,4 @@
-package com.example.api.v1.utils;
+package com.example.api.v1.physician.utils;
 
 import com.example.api.v1.exceptions.*;
 import org.springframework.http.HttpStatus;
