@@ -13,7 +13,6 @@ public class GlobalExceptionHandler {
             InvalidFormatException.class,
             InvalidOptionException.class,
             RequiredDataException.class,
-            DuplicatedInformationException.class
     })
     ProblemDetail code400(RuntimeException rte) {
         return ProblemDetail.forStatusAndDetail(
@@ -26,6 +25,14 @@ public class GlobalExceptionHandler {
     ProblemDetail code404(RuntimeException rte) {
         return ProblemDetail.forStatusAndDetail(
                 HttpStatus.NOT_FOUND,
+                rte.getMessage()
+        );
+    }
+
+    @ExceptionHandler(DuplicatedResourceException.class)
+    ProblemDetail code409(RuntimeException rte) {
+        return ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT,
                 rte.getMessage()
         );
     }
