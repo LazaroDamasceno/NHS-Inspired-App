@@ -1,4 +1,4 @@
-package com.example.api.v1.persons;
+package com.example.api.v1.persons.valueobjects;
 
 import com.example.api.v1.exceptions.InvalidFormatException;
 import com.example.api.v1.exceptions.RequiredDataException;
@@ -7,18 +7,20 @@ import jakarta.persistence.Embeddable;
 import java.util.regex.Pattern;
 
 @Embeddable
-public record PhoneNumber(String value) {
-    private static final Pattern PATTERN = Pattern.compile("^\\d{11}$");
+public record Email(String value) {
+    private static final Pattern PATTERN = Pattern.compile("""
+    ^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$
+    """);
 
-    public PhoneNumber {
+    public Email {
         if (value == null || value.isBlank()) {
-            String message = "Phone number is required.";
+            String message = "Email is required.";
             throw new RequiredDataException(message);
         }
 
         var valueNormalized = value.trim();
         if (!PATTERN.matcher(valueNormalized).matches()) {
-            String message = "Phone number  is invalid";
+            String message = "Email is invalid";
             throw new InvalidFormatException(message);
         }
 

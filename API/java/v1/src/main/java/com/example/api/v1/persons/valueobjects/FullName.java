@@ -1,4 +1,4 @@
-package com.example.api.v1.persons;
+package com.example.api.v1.persons.valueobjects;
 
 import com.example.api.v1.exceptions.RequiredDataException;
 import jakarta.persistence.Embeddable;

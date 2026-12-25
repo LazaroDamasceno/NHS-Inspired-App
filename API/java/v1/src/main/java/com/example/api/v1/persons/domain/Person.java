@@ -1,0 +1,117 @@
+package com.example.api.v1.persons.domain;
+
+import com.example.api.v1.persons.valueobjects.*;
+import jakarta.persistence.*;
+
+import java.time.Clock;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.util.UUID;
+
+@Entity
+@Table(name = "persons")
+public class Person {
+
+    @Id
+    private UUID id;
+
+    @Embedded
+    @AttributeOverride(name = "first_name", column = @Column(name = "first_name", nullable = false))
+    @AttributeOverride(name = "middle_name", column = @Column(name = "middle_name"))
+    @AttributeOverride(name = "last_name", column = @Column(name = "last_name", nullable = false))
+    private FullName fullName;
+
+    @Embedded
+    @Column(nullable = false, unique = true)
+    private Identifier identifier;
+
+    @Embedded
+    @Column(nullable = false, unique = true)
+    private Email email;
+
+    private LocalDate birthDate;
+
+    @Embedded
+    @Column(name = "phone_number", nullable = false)
+    private PhoneNumber phoneNumber;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Gender gender;
+
+    private Instant createdAt;
+
+    protected Person() {}
+
+    private Person(
+            UUID id,
+            FullName fullName,
+            Identifier identifier,
+            Email email,
+            LocalDate birthDate,
+            PhoneNumber phoneNumber,
+            Gender gender,
+            Instant createdAt
+    ) {
+        this.id = id;
+        this.fullName = fullName;
+        this.identifier = identifier;
+        this.email = email;
+        this.birthDate = birthDate;
+        this.phoneNumber = phoneNumber;
+        this.gender = gender;
+        this.createdAt = createdAt;
+    }
+
+    public static Person create(
+            FullName fullName,
+            Identifier identifier,
+            Email email,
+            LocalDate birthDate,
+            PhoneNumber phoneNumber,
+            Gender gender
+    ) {
+        return new Person(
+                UUID.randomUUID(),
+                fullName,
+                identifier,
+                email,
+                birthDate,
+                phoneNumber,
+                gender,
+                Instant.now(Clock.systemUTC())
+        );
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public FullName getFullName() {
+        return fullName;
+    }
+
+    public Identifier getIdentifier() {
+        return identifier;
+    }
+
+    public Email getEmail() {
+        return email;
+    }
+
+    public LocalDate getBirthDate() {
+        return birthDate;
+    }
+
+    public PhoneNumber getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public Gender getGender() {
+        return gender;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
+}
