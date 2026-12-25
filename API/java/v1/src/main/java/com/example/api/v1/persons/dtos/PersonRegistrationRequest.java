@@ -1,4 +1,4 @@
-package com.example.api.v1.persons;
+package com.example.api.v1.persons.dtos;
 
 import java.time.LocalDate;
 

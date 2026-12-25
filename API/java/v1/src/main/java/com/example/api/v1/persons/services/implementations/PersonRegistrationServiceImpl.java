@@ -1,8 +1,10 @@
-package com.example.api.v1.persons;
+package com.example.api.v1.persons.services.implementations;
 
 import com.example.api.v1.exceptions.DuplicatedResourceException;
+import com.example.api.v1.persons.dtos.PersonRegistrationRequest;
 import com.example.api.v1.persons.domain.Person;
 import com.example.api.v1.persons.persisence.PersonRepository;
+import com.example.api.v1.persons.services.PersonRegistrationService;
 import com.example.api.v1.persons.valueobjects.*;
 import org.springframework.stereotype.Service;
 
