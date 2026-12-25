@@ -3,25 +3,45 @@ package com.example.api.v1.physician.controllers;
 import com.example.api.v1.physician.domain.Physician;
 import com.example.api.v1.physician.dtos.PhysicianRegistrationRequest;
 import com.example.api.v1.physician.services.PhysicianRegistrationService;
+import com.example.api.v1.physician.services.PhysicianRetrievalService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("api/v1/physicians")
 public class PhysicianController {
 
     private final PhysicianRegistrationService registrationService;
+    private final PhysicianRetrievalService retrievalService;
 
-    public PhysicianController(PhysicianRegistrationService registrationService) {
+    public PhysicianController(
+            PhysicianRegistrationService registrationService,
+            PhysicianRetrievalService retrievalService
+    ) {
         this.registrationService = registrationService;
+        this.retrievalService = retrievalService;
     }
 
     @PostMapping
-    ResponseEntity<Physician> register(@RequestBody PhysicianRegistrationRequest request) {
+    public ResponseEntity<Physician> register(@RequestBody PhysicianRegistrationRequest request) {
         var response = registrationService.register(request);
         return ResponseEntity.ok(response);
+    }
+
+    @GetMapping
+    public List<Physician> getAll() {
+        return retrievalService.getAll();
+    }
+
+    @GetMapping("all-by/{id}")
+    public Physician getById(@PathVariable String id) {
+        return retrievalService.getById(id);
+    }
+
+    @GetMapping("all-by/{gmcNumber}")
+    public Physician getByGmcNumber(@PathVariable String gmcNumber) {
+        return retrievalService.getByGmcNumber(gmcNumber);
     }
 }
