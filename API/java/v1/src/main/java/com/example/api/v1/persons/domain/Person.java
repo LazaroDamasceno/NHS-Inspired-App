@@ -18,24 +18,24 @@ public class Person {
     private UUID id;
 
     @Embedded
-    @AttributeOverride(name = "first_name", column = @Column(name = "first_name", nullable = false))
-    @AttributeOverride(name = "middle_name", column = @Column(name = "middle_name"))
-    @AttributeOverride(name = "last_name", column = @Column(name = "last_name", nullable = false))
+    @AttributeOverride(name = "firstName", column = @Column(name = "first_name", nullable = false))
+    @AttributeOverride(name = "middleName", column = @Column(name = "middle_name"))
+    @AttributeOverride(name = "lastName", column = @Column(name = "last_name", nullable = false))
     private FullName fullName;
 
     @Embedded
-    @Column(nullable = false, unique = true)
+    @AttributeOverride(name = "value", column = @Column(name = "identifier", nullable = false, unique = true))
     private Identifier identifier;
 
     @Embedded
-    @Column(nullable = false, unique = true)
+    @AttributeOverride(name = "value", column = @Column(name = "email", nullable = false, unique = true))
     private Email email;
 
     @Column(name = "birth_date", nullable = false)
     private LocalDate birthDate;
 
     @Embedded
-    @Column(name = "phone_number", nullable = false)
+    @AttributeOverride(name = "value", column = @Column(name = "phone_number", nullable = false))
     private PhoneNumber phoneNumber;
 
     @Enumerated(EnumType.STRING)

@@ -23,9 +23,7 @@ public class Physician {
     private Person person;
 
     @Embedded
-    @AttributeOverride(
-            name = "gmc_number",
-            column = @Column(name = "gmc_number", nullable = false, unique = true))
+    @AttributeOverride(name = "value", column = @Column(name = "gmc_number", nullable = false, unique = true))
     private GmcNumber gmcNumber;
 
     @Column(name = "created_at", nullable = false)

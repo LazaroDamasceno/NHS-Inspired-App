@@ -10,9 +10,9 @@ import java.util.UUID;
 
 public interface PersonRepository extends JpaRepository<Person, UUID> {
 
-    @Query("SELECT p FROM Person WHERE p.identifier.value = :identifier")
+    @Query("SELECT p FROM Person p WHERE p.identifier.value = :identifier")
     Optional<Person> findByIdentifier(@Param("identifier") String identifier);
 
-    @Query("SELECT p FROM Person WHERE p.email.value = :email")
+    @Query("SELECT p FROM Person p WHERE p.email.value = :email")
     Optional<Person> findByEmail(@Param("email") String email);
 }
