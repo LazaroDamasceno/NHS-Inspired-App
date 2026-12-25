@@ -4,6 +4,7 @@ import com.example.api.v1.physician.domain.Physician;
 import com.example.api.v1.physician.dtos.PhysicianRegistrationRequest;
 import com.example.api.v1.physician.services.PhysicianRegistrationService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -18,6 +19,7 @@ public class PhysicianController {
         this.registrationService = registrationService;
     }
 
+    @PostMapping
     ResponseEntity<Physician> register(@RequestBody PhysicianRegistrationRequest request) {
         var response = registrationService.register(request);
         return ResponseEntity.ok(response);
