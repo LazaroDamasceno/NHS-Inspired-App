@@ -44,7 +44,7 @@ public class Person {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
-    protected Person() {}
+    public Person() {}
 
     private Person(
             UUID id,
