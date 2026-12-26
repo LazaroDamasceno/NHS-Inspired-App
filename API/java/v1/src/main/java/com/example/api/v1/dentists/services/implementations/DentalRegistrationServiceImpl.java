@@ -1,8 +1,9 @@
-package com.example.api.v1.dentists.services;
+package com.example.api.v1.dentists.services.implementations;
 
 import com.example.api.v1.dentists.domain.Dentist;
-import com.example.api.v1.dentists.dtos.DentistRegistrationRequest;
-import com.example.api.v1.dentists.persistence.DentistRepository;
+import com.example.api.v1.dentists.dtos.DentalRegistrationRequest;
+import com.example.api.v1.dentists.persistence.DentalRepository;
+import com.example.api.v1.dentists.services.DentalRegistrationService;
 import com.example.api.v1.dentists.valueobjects.GdcNumber;
 import com.example.api.v1.exceptions.DuplicatedResourceException;
 import com.example.api.v1.persons.domain.Person;
@@ -10,21 +11,21 @@ import com.example.api.v1.persons.services.PersonRegistrationService;
 import org.springframework.stereotype.Service;
 
 @Service
-public class DentistRegistrationServiceImpl implements DentistRegistrationService {
+public class DentalRegistrationServiceImpl implements DentalRegistrationService {
 
-    private final DentistRepository dentistRepository;
+    private final DentalRepository dentalRepository;
     private final PersonRegistrationService personRegistrationService;
 
-    public DentistRegistrationServiceImpl(
-            DentistRepository dentistRepository,
+    public DentalRegistrationServiceImpl(
+            DentalRepository dentalRepository,
             PersonRegistrationService personRegistrationService
     ) {
-        this.dentistRepository = dentistRepository;
+        this.dentalRepository = dentalRepository;
         this.personRegistrationService = personRegistrationService;
     }
 
     @Override
-    public Dentist register(DentistRegistrationRequest request) {
+    public Dentist register(DentalRegistrationRequest request) {
         Person savedPerson = personRegistrationService.register(request.personRegistrationRequest());
 
         handleDuplicatedGdcNumber(request.gdcNumber());
@@ -33,11 +34,11 @@ public class DentistRegistrationServiceImpl implements DentistRegistrationServic
                 savedPerson,
                 new GdcNumber(request.gdcNumber())
         );
-        return dentistRepository.save(newDentist);
+        return dentalRepository.save(newDentist);
     }
 
     private void handleDuplicatedGdcNumber(String gdcNumber) {
-        var foundDentist = dentistRepository.findByGdcNumber(gdcNumber);
+        var foundDentist = dentalRepository.findByGdcNumber(gdcNumber);
         if (foundDentist.isPresent()) {
             String message = "Provided GDC number is currently in use.";
             throw new DuplicatedResourceException(message);

@@ -8,7 +8,7 @@ import org.springframework.data.repository.query.Param;
 import java.util.Optional;
 import java.util.UUID;
 
-public interface DentistRepository extends JpaRepository<Dentist, UUID> {
+public interface DentalRepository extends JpaRepository<Dentist, UUID> {
 
     @Query("SELECT d FROM Dentist d WHERE d.gdcNumber.value = :gcdNumber")
     Optional<Dentist> findByGdcNumber(@Param("gdcNumber") String gdcNumber);

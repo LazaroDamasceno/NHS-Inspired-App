@@ -1,7 +1,8 @@
-package com.example.api.v1.dentists.services;
+package com.example.api.v1.dentists.services.implementations;
 
 import com.example.api.v1.dentists.domain.Dentist;
-import com.example.api.v1.dentists.persistence.DentistRepository;
+import com.example.api.v1.dentists.persistence.DentalRepository;
+import com.example.api.v1.dentists.services.DentalRetrievalService;
 import com.example.api.v1.exceptions.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 
@@ -9,24 +10,24 @@ import java.util.List;
 import java.util.UUID;
 
 @Service
-public class DentistRetrievalServiceImpl implements DentistRetrievalService {
+public class DentalRetrievalServiceImpl implements DentalRetrievalService {
 
-    private final DentistRepository dentistRepository;
+    private final DentalRepository dentalRepository;
 
-    public DentistRetrievalServiceImpl(DentistRepository dentistRepository) {
-        this.dentistRepository = dentistRepository;
+    public DentalRetrievalServiceImpl(DentalRepository dentalRepository) {
+        this.dentalRepository = dentalRepository;
     }
 
     @Override
     public List<Dentist> getAll() {
-        return dentistRepository.findAll();
+        return dentalRepository.findAll();
     }
 
     @Override
     public Dentist getById(String id) {
         UUID uuid = UUID.fromString(id);
         String message = "Resource not found.";
-        return dentistRepository.findById(uuid)
+        return dentalRepository.findById(uuid)
                 .stream().findFirst()
                 .orElseThrow(() -> new ResourceNotFoundException(message));
     }
@@ -34,7 +35,7 @@ public class DentistRetrievalServiceImpl implements DentistRetrievalService {
     @Override
     public Dentist getByGdcNumber(String gdcNumber) {
         String message = "Resource not found.";
-        return dentistRepository.findByGdcNumber(gdcNumber)
+        return dentalRepository.findByGdcNumber(gdcNumber)
                 .stream().findFirst()
                 .orElseThrow(() -> new ResourceNotFoundException(message));
     }

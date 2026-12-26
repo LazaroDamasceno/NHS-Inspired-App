@@ -1,9 +1,9 @@
 package com.example.api.v1.physicians.controllers;
 
 import com.example.api.v1.physicians.domain.Physician;
-import com.example.api.v1.physicians.dtos.PhysicianRegistrationRequest;
-import com.example.api.v1.physicians.services.PhysicianRegistrationService;
-import com.example.api.v1.physicians.services.PhysicianRetrievalService;
+import com.example.api.v1.physicians.dtos.MedicalRegistrationRequest;
+import com.example.api.v1.physicians.services.MedicalRegistrationService;
+import com.example.api.v1.physicians.services.MedicalRetrievalService;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -13,14 +13,14 @@ import java.util.List;
 
 @RestController
 @RequestMapping("api/v1/physicians")
-public class PhysicianController {
+public class MedicalController {
 
-    private final PhysicianRegistrationService registrationService;
-    private final PhysicianRetrievalService retrievalService;
+    private final MedicalRegistrationService registrationService;
+    private final MedicalRetrievalService retrievalService;
 
-    public PhysicianController(
-            PhysicianRegistrationService registrationService,
-            PhysicianRetrievalService retrievalService
+    public MedicalController(
+            MedicalRegistrationService registrationService,
+            MedicalRetrievalService retrievalService
     ) {
         this.registrationService = registrationService;
         this.retrievalService = retrievalService;
@@ -31,7 +31,7 @@ public class PhysicianController {
             tags = "POST"
     )
     @PostMapping
-    public ResponseEntity<Physician> register(@RequestBody PhysicianRegistrationRequest request) {
+    public ResponseEntity<Physician> register(@RequestBody MedicalRegistrationRequest request) {
         var response = registrationService.register(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }

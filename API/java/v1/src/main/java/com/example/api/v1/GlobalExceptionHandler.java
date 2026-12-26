@@ -35,7 +35,8 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler({
             InvalidFormatException.class,
-            InvalidOptionException.class
+            InvalidOptionException.class,
+            PastActionException.class
     })
     ProblemDetail code422(RuntimeException rte) {
         return ProblemDetail.forStatusAndDetail(

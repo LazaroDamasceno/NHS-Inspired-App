@@ -1,30 +1,31 @@
-package com.example.api.v1.physicians.services;
+package com.example.api.v1.physicians.services.implementations;
 
 import com.example.api.v1.exceptions.DuplicatedResourceException;
 import com.example.api.v1.persons.domain.Person;
 import com.example.api.v1.persons.services.PersonRegistrationService;
 import com.example.api.v1.physicians.domain.Physician;
-import com.example.api.v1.physicians.dtos.PhysicianRegistrationRequest;
-import com.example.api.v1.physicians.persistence.PhysicianRepository;
+import com.example.api.v1.physicians.dtos.MedicalRegistrationRequest;
+import com.example.api.v1.physicians.persistence.MedicalRepository;
+import com.example.api.v1.physicians.services.MedicalRegistrationService;
 import com.example.api.v1.physicians.valueobjects.GmcNumber;
 import org.springframework.stereotype.Service;
 
 @Service
-public class PhysicianRegistrationServiceImpl implements PhysicianRegistrationService {
+public class MedicalRegistrationServiceImpl implements MedicalRegistrationService {
 
     private final PersonRegistrationService personRegistrationService;
-    private final PhysicianRepository physicianRepository;
+    private final MedicalRepository medicalRepository;
 
-    public PhysicianRegistrationServiceImpl(
+    public MedicalRegistrationServiceImpl(
             PersonRegistrationService personRegistrationService,
-            PhysicianRepository physicianRepository
+            MedicalRepository medicalRepository
     ) {
         this.personRegistrationService = personRegistrationService;
-        this.physicianRepository = physicianRepository;
+        this.medicalRepository = medicalRepository;
     }
 
     @Override
-    public Physician register(PhysicianRegistrationRequest request) {
+    public Physician register(MedicalRegistrationRequest request) {
         Person savedPerson = personRegistrationService.register(request.personRegistrationRequest());
 
         handleDuplicatedGdcNumber(request.gmcNumber());
@@ -33,11 +34,11 @@ public class PhysicianRegistrationServiceImpl implements PhysicianRegistrationSe
                 savedPerson,
                 new GmcNumber(request.gmcNumber())
         );
-        return physicianRepository.save(newPhysician);
+        return medicalRepository.save(newPhysician);
     }
 
     private void handleDuplicatedGdcNumber(String gdcNumber) {
-        var foundPhysician = physicianRepository.findByGmcNumber(gdcNumber);
+        var foundPhysician = medicalRepository.findByGmcNumber(gdcNumber);
         if (foundPhysician.isPresent()) {
             String message = "Provided GMC number is currently in use.";
             throw new DuplicatedResourceException(message);

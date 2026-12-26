@@ -1,32 +1,33 @@
-package com.example.api.v1.physicians.services;
+package com.example.api.v1.physicians.services.implementations;
 
 import com.example.api.v1.exceptions.ResourceNotFoundException;
 import com.example.api.v1.physicians.domain.Physician;
-import com.example.api.v1.physicians.persistence.PhysicianRepository;
+import com.example.api.v1.physicians.persistence.MedicalRepository;
+import com.example.api.v1.physicians.services.MedicalRetrievalService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.UUID;
 
 @Service
-public class PhysicianRetrievalServiceImpl implements PhysicianRetrievalService {
+public class MedicalRetrievalServiceImpl implements MedicalRetrievalService {
 
-    private final PhysicianRepository physicianRepository;
+    private final MedicalRepository medicalRepository;
 
-    public PhysicianRetrievalServiceImpl(PhysicianRepository physicianRepository) {
-        this.physicianRepository = physicianRepository;
+    public MedicalRetrievalServiceImpl(MedicalRepository medicalRepository) {
+        this.medicalRepository = medicalRepository;
     }
 
     @Override
     public List<Physician> getAll() {
-        return physicianRepository.findAll();
+        return medicalRepository.findAll();
     }
 
     @Override
     public Physician getById(String id) {
         UUID uuid = UUID.fromString(id);
         String message = "Resource not found.";
-        return physicianRepository
+        return medicalRepository
                 .findById(uuid)
                 .stream()
                 .findFirst()
@@ -36,7 +37,7 @@ public class PhysicianRetrievalServiceImpl implements PhysicianRetrievalService 
     @Override
     public Physician getByGmcNumber(String gmcNumber) {
         String message = "Resource not found.";
-        return physicianRepository
+        return medicalRepository
                 .findByGmcNumber(gmcNumber)
                 .stream()
                 .findFirst()
