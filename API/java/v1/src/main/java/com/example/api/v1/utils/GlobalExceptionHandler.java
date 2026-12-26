@@ -21,17 +21,6 @@ public class GlobalExceptionHandler {
         );
     }
 
-    @ExceptionHandler({
-            InvalidFormatException.class,
-            InvalidOptionException.class
-    })
-    ProblemDetail code422(RuntimeException rte) {
-        return ProblemDetail.forStatusAndDetail(
-                HttpStatus.BAD_REQUEST,
-                rte.getMessage()
-        );
-    }
-
     @ExceptionHandler(ResourceNotFoundException.class)
     ProblemDetail code404(RuntimeException rte) {
         return ProblemDetail.forStatusAndDetail(
@@ -44,6 +33,17 @@ public class GlobalExceptionHandler {
     ProblemDetail code409(RuntimeException rte) {
         return ProblemDetail.forStatusAndDetail(
                 HttpStatus.CONFLICT,
+                rte.getMessage()
+        );
+    }
+
+    @ExceptionHandler({
+            InvalidFormatException.class,
+            InvalidOptionException.class
+    })
+    ProblemDetail code422(RuntimeException rte) {
+        return ProblemDetail.forStatusAndDetail(
+                HttpStatus.UNPROCESSABLE_CONTENT,
                 rte.getMessage()
         );
     }
