@@ -83,7 +83,7 @@ public class Person {
                 birthDate,
                 phoneNumber,
                 gender,
-                Instant.now(Clock.systemUTC())
+                Instant.now()
         );
     }
 

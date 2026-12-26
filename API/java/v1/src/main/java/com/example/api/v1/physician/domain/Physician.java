@@ -44,7 +44,7 @@ public class Physician {
                 UUID.randomUUID(),
                 person,
                 gmcNumber,
-                Instant.now(Clock.systemUTC())
+                Instant.now()
         );
     }
 
