@@ -9,7 +9,7 @@ CREATE TABLE persons
     birth_date   DATE                     NOT NULL,
     phone_number TEXT                     NOT NULL,
     gender       TEXT                     NOT NULL,
-    created_at   TIMESTAMP WITH TIME ZONE NOT NULL
+    created_at   TIMESTAMPTZ NOT NULL
 );
 
 CREATE TABLE physicians
@@ -17,5 +17,5 @@ CREATE TABLE physicians
     id         UUID PRIMARY KEY,
     person_id  UUID                     NOT NULL,
     gmc_number TEXT                     NOT NULL,
-    created_at TIMESTAMP WITH TIME ZONE NOT NULL
+    created_at TIMESTAMPTZ NOT NULL
 );
