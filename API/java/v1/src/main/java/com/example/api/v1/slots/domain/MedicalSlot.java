@@ -10,7 +10,7 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "medical_slot")
-public class MedicalSlot extends BaseSlot {
+public class MedicalSlot extends Slot {
 
     @ManyToOne
     @JoinColumn(name = "physician_id")

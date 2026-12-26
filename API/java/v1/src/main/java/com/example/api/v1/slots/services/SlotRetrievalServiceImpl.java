@@ -6,6 +6,7 @@ import com.example.api.v1.slots.domain.MedicalSlot;
 import com.example.api.v1.slots.persistence.DentalSlotRepository;
 import com.example.api.v1.slots.persistence.MedicalSlotRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.UUID;
@@ -29,6 +30,7 @@ public class SlotRetrievalServiceImpl implements SlotRetrievalService {
         return medicalSlotRepository.findAll();
     }
 
+    @Transactional(readOnly = true)
     @Override
     public MedicalSlot getMedicalSlotById(String id) {
         UUID uuid = UUID.fromString(id);
@@ -38,11 +40,13 @@ public class SlotRetrievalServiceImpl implements SlotRetrievalService {
                 .orElseThrow(() -> new ResourceNotFoundException(message));
     }
 
+    @Transactional(readOnly = true)
     @Override
     public List<DentalSlot> getAllDentalSlots() {
         return dentalSlotRepository.findAll();
     }
 
+    @Transactional(readOnly = true)
     @Override
     public DentalSlot getDentalSlotById(String id) {
         UUID uuid = UUID.fromString(id);

@@ -5,6 +5,7 @@ import com.example.api.v1.dentists.persistence.DentalRepository;
 import com.example.api.v1.dentists.services.DentalRetrievalService;
 import com.example.api.v1.exceptions.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.UUID;
@@ -23,6 +24,7 @@ public class DentalRetrievalServiceImpl implements DentalRetrievalService {
         return dentalRepository.findAll();
     }
 
+    @Transactional(readOnly = true)
     @Override
     public Dentist getById(String id) {
         UUID uuid = UUID.fromString(id);
@@ -32,6 +34,7 @@ public class DentalRetrievalServiceImpl implements DentalRetrievalService {
                 .orElseThrow(() -> new ResourceNotFoundException(message));
     }
 
+    @Transactional(readOnly = true)
     @Override
     public Dentist getByGdcNumber(String gdcNumber) {
         String message = "Resource not found.";

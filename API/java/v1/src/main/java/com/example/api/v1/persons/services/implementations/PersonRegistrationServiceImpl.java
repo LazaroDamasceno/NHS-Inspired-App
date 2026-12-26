@@ -7,6 +7,7 @@ import com.example.api.v1.persons.persisence.PersonRepository;
 import com.example.api.v1.persons.services.PersonRegistrationService;
 import com.example.api.v1.persons.valueobjects.*;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class PersonRegistrationServiceImpl implements PersonRegistrationService {
@@ -17,6 +18,7 @@ public class PersonRegistrationServiceImpl implements PersonRegistrationService 
         this.personRepository = personRepository;
     }
 
+    @Transactional
     @Override
     public Person register(PersonRegistrationRequest request) {
         handleDuplicatedIdentifier(request.identifier());

@@ -9,6 +9,7 @@ import com.example.api.v1.exceptions.DuplicatedResourceException;
 import com.example.api.v1.persons.domain.Person;
 import com.example.api.v1.persons.services.PersonRegistrationService;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class DentalRegistrationServiceImpl implements DentalRegistrationService {
@@ -24,6 +25,7 @@ public class DentalRegistrationServiceImpl implements DentalRegistrationService 
         this.personRegistrationService = personRegistrationService;
     }
 
+    @Transactional
     @Override
     public Dentist register(DentalRegistrationRequest request) {
         Person savedPerson = personRegistrationService.register(request.personRegistrationRequest());

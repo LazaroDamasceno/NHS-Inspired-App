@@ -10,7 +10,7 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "dental_slot")
-public class DentalSlot extends BaseSlot{
+public class DentalSlot extends Slot {
 
     @ManyToOne(cascade = CascadeType.PERSIST)
     @JoinColumn(name = "dentist_id")

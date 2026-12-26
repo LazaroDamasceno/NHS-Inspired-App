@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 @MappedSuperclass
-public abstract class BaseSlot {
+public abstract class Slot {
 
     @Id
     protected UUID id;
@@ -26,9 +26,9 @@ public abstract class BaseSlot {
     @Column(name = "created_at", nullable = false)
     protected Instant createdAt;
 
-    public BaseSlot() {}
+    public Slot() {}
 
-    protected BaseSlot(
+    protected Slot(
             UUID id,
             LocalDateTime scheduledAt,
             Status status,

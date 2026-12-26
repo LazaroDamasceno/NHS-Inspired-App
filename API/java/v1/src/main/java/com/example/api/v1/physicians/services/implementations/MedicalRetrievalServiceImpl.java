@@ -5,6 +5,7 @@ import com.example.api.v1.physicians.domain.Physician;
 import com.example.api.v1.physicians.persistence.MedicalRepository;
 import com.example.api.v1.physicians.services.MedicalRetrievalService;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.UUID;
@@ -23,6 +24,7 @@ public class MedicalRetrievalServiceImpl implements MedicalRetrievalService {
         return medicalRepository.findAll();
     }
 
+    @Transactional(readOnly = true)
     @Override
     public Physician getById(String id) {
         UUID uuid = UUID.fromString(id);
@@ -34,6 +36,7 @@ public class MedicalRetrievalServiceImpl implements MedicalRetrievalService {
                 .orElseThrow(() -> new ResourceNotFoundException(message));
     }
 
+    @Transactional(readOnly = true)
     @Override
     public Physician getByGmcNumber(String gmcNumber) {
         String message = "Resource not found.";

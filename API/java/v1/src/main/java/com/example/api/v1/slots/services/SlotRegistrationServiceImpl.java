@@ -12,6 +12,7 @@ import com.example.api.v1.slots.dtos.SlotRegistrationRequest;
 import com.example.api.v1.slots.persistence.DentalSlotRepository;
 import com.example.api.v1.slots.persistence.MedicalSlotRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 
@@ -35,6 +36,7 @@ public class SlotRegistrationServiceImpl implements SlotRegistrationService {
         this.dentalRetrievalService = dentalRetrievalService;
     }
 
+    @Transactional
     @Override
     public MedicalSlot registerMedicalSlot(SlotRegistrationRequest request) {
         handleDuplicatedMedicalSlot(request.professionalNumber(), request.scheduledAt());
@@ -48,6 +50,7 @@ public class SlotRegistrationServiceImpl implements SlotRegistrationService {
         return medicalSlotRepository.save(newSlot);
     }
 
+    @Transactional
     @Override
     public DentalSlot registerDentalSlot(SlotRegistrationRequest request) {
         handleDuplicatedDentalSlot(request.professionalNumber(), request.scheduledAt());

@@ -9,6 +9,7 @@ import com.example.api.v1.physicians.persistence.MedicalRepository;
 import com.example.api.v1.physicians.services.MedicalRegistrationService;
 import com.example.api.v1.physicians.valueobjects.GmcNumber;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class MedicalRegistrationServiceImpl implements MedicalRegistrationService {
@@ -24,6 +25,7 @@ public class MedicalRegistrationServiceImpl implements MedicalRegistrationServic
         this.medicalRepository = medicalRepository;
     }
 
+    @Transactional
     @Override
     public Physician register(MedicalRegistrationRequest request) {
         Person savedPerson = personRegistrationService.register(request.personRegistrationRequest());
