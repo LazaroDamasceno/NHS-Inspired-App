@@ -24,7 +24,7 @@ public record FullName(
         boolean isMiddleNameNullOrBlank = middleName == null || middleName.isBlank();
 
         firstName = firstName.trim();
-        middleName = isMiddleNameNullOrBlank? null : middleName.trim();
+        middleName = isMiddleNameNullOrBlank? "" : middleName.trim();
         lastName = lastName.trim();
     }
 }

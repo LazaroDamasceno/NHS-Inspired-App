@@ -17,9 +17,8 @@ public class Physician {
     @Id
     private UUID id;
 
-    @OneToOne
-    @JoinColumn(name = "id")
-    @AttributeOverride(name = "person_id", column = @Column(name = "person_id", nullable = false))
+    @OneToOne(cascade = {CascadeType.PERSIST})
+    @JoinColumn(name = "person_id", nullable = false, unique = true)
     private Person person;
 
     @Embedded

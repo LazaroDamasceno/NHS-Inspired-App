@@ -9,11 +9,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler({
-            InvalidFormatException.class,
-            InvalidOptionException.class,
-            RequiredDataException.class,
-    })
+    @ExceptionHandler(RequiredDataException.class)
     ProblemDetail code400(RuntimeException rte) {
         return ProblemDetail.forStatusAndDetail(
                 HttpStatus.BAD_REQUEST,
