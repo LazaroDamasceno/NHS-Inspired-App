@@ -1,6 +1,6 @@
-package com.example.api.v1.physician.services;
+package com.example.api.v1.physicians.services;
 
-import com.example.api.v1.physician.domain.Physician;
+import com.example.api.v1.physicians.domain.Physician;
 
 import java.util.List;
 

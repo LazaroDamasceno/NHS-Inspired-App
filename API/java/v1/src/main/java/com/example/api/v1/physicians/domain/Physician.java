@@ -1,7 +1,7 @@
-package com.example.api.v1.physician.domain;
+package com.example.api.v1.physicians.domain;
 
 import com.example.api.v1.persons.domain.Person;
-import com.example.api.v1.physician.valueobjects.GmcNumber;
+import com.example.api.v1.physicians.valueobjects.GmcNumber;
 import jakarta.persistence.*;
 import org.hibernate.annotations.Audited;
 

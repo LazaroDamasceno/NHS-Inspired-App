@@ -40,7 +40,7 @@ public class PersonRegistrationServiceImpl implements PersonRegistrationService 
     private void handleDuplicatedIdentifier(String identifier) {
         var foundPerson = personRepository.findByIdentifier(identifier);
         if (foundPerson.isPresent()) {
-            String message = "Identifier provided is currently in use.";
+            String message = "Provided identifier is currently in use.";
             throw new DuplicatedResourceException(message);
         }
     }
@@ -48,7 +48,7 @@ public class PersonRegistrationServiceImpl implements PersonRegistrationService 
     private void handleDuplicatedEmail(String email) {
         var foundPerson = personRepository.findByEmail(email);
         if (foundPerson.isPresent()) {
-            String message = "Email provided is currently in use.";
+            String message = "Provided email is currently in use.";
             throw new DuplicatedResourceException(message);
         }
     }

@@ -1,9 +1,9 @@
-package com.example.api.v1.physician.controllers;
+package com.example.api.v1.physicians.controllers;
 
-import com.example.api.v1.physician.domain.Physician;
-import com.example.api.v1.physician.dtos.PhysicianRegistrationRequest;
-import com.example.api.v1.physician.services.PhysicianRegistrationService;
-import com.example.api.v1.physician.services.PhysicianRetrievalService;
+import com.example.api.v1.physicians.domain.Physician;
+import com.example.api.v1.physicians.dtos.PhysicianRegistrationRequest;
+import com.example.api.v1.physicians.services.PhysicianRegistrationService;
+import com.example.api.v1.physicians.services.PhysicianRetrievalService;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

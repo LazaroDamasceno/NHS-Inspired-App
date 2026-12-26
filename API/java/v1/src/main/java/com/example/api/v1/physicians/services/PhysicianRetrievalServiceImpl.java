@@ -1,11 +1,10 @@
-package com.example.api.v1.physician.services;
+package com.example.api.v1.physicians.services;
 
 import com.example.api.v1.exceptions.ResourceNotFoundException;
-import com.example.api.v1.physician.domain.Physician;
-import com.example.api.v1.physician.persistence.PhysicianRepository;
+import com.example.api.v1.physicians.domain.Physician;
+import com.example.api.v1.physicians.persistence.PhysicianRepository;
 import org.springframework.stereotype.Service;
 
-import java.lang.module.ResolutionException;
 import java.util.List;
 import java.util.UUID;
 

@@ -1,11 +1,12 @@
-package com.example.api.v1.physician.services;
+package com.example.api.v1.physicians.services;
 
+import com.example.api.v1.exceptions.DuplicatedResourceException;
 import com.example.api.v1.persons.domain.Person;
 import com.example.api.v1.persons.services.PersonRegistrationService;
-import com.example.api.v1.physician.domain.Physician;
-import com.example.api.v1.physician.dtos.PhysicianRegistrationRequest;
-import com.example.api.v1.physician.persistence.PhysicianRepository;
-import com.example.api.v1.physician.valueobjects.GmcNumber;
+import com.example.api.v1.physicians.domain.Physician;
+import com.example.api.v1.physicians.dtos.PhysicianRegistrationRequest;
+import com.example.api.v1.physicians.persistence.PhysicianRepository;
+import com.example.api.v1.physicians.valueobjects.GmcNumber;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -26,10 +27,20 @@ public class PhysicianRegistrationServiceImpl implements PhysicianRegistrationSe
     public Physician register(PhysicianRegistrationRequest request) {
         Person savedPerson = personRegistrationService.register(request.personRegistrationRequest());
 
+        handleDuplicatedGdcNumber(request.gmcNumber());
+
         Physician newPhysician = Physician.create(
                 savedPerson,
                 new GmcNumber(request.gmcNumber())
         );
         return physicianRepository.save(newPhysician);
+    }
+
+    private void handleDuplicatedGdcNumber(String gdcNumber) {
+        var foundPhysician = physicianRepository.findByGmcNumber(gdcNumber);
+        if (foundPhysician.isPresent()) {
+            String message = "Provided GMC number is currently in use.";
+            throw new DuplicatedResourceException(message);
+        }
     }
 }

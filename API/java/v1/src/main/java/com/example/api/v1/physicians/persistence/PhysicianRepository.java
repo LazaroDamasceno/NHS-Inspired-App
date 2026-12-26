@@ -1,6 +1,6 @@
-package com.example.api.v1.physician.persistence;
+package com.example.api.v1.physicians.persistence;
 
-import com.example.api.v1.physician.domain.Physician;
+import com.example.api.v1.physicians.domain.Physician;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
