@@ -20,45 +20,32 @@ public class MedicalController {
 
     public MedicalController(
             MedicalRegistrationService registrationService,
-            MedicalRetrievalService retrievalService
-    ) {
+            MedicalRetrievalService retrievalService) {
         this.registrationService = registrationService;
         this.retrievalService = retrievalService;
     }
 
-    @Operation(
-            summary = "Registers a new physician.",
-            tags = "POST"
-    )
+    @Operation(summary = "Registers a new physician.", tags = "POST")
     @PostMapping
     public ResponseEntity<Physician> register(@RequestBody MedicalRegistrationRequest request) {
         var response = registrationService.register(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    @Operation(
-            summary = "Retrieves all physicians.",
-            tags = "GET"
-    )
+    @Operation(summary = "Retrieves all physicians.", tags = "GET")
     @GetMapping
     public List<Physician> getAll() {
         return retrievalService.getAll();
     }
 
-    @Operation(
-            summary = "Retrieves a physician by their database ID.",
-            tags = "GET"
-    )
-    @GetMapping("all-by/{id}")
+    @Operation(summary = "Retrieves a physician by their database ID.", tags = "GET")
+    @GetMapping("{id}")
     public Physician getById(@PathVariable String id) {
         return retrievalService.getById(id);
     }
 
-    @Operation(
-            summary = "Retrieves a physician by their GMC number.",
-            tags = "GET"
-    )
-    @GetMapping("all-by/{gmcNumber}")
+    @Operation(summary = "Retrieves a physician by their GMC number.", tags = "GET")
+    @GetMapping("{gmcNumber}")
     public Physician getByGmcNumber(@PathVariable String gmcNumber) {
         return retrievalService.getByGmcNumber(gmcNumber);
     }
