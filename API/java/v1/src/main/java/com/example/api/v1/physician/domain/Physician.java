@@ -5,7 +5,6 @@ import com.example.api.v1.physician.valueobjects.GmcNumber;
 import jakarta.persistence.*;
 import org.hibernate.annotations.Audited;
 
-import java.time.Clock;
 import java.time.Instant;
 import java.util.UUID;
 
@@ -17,7 +16,7 @@ public class Physician {
     @Id
     private UUID id;
 
-    @OneToOne(cascade = {CascadeType.PERSIST})
+    @OneToOne(cascade = CascadeType.PERSIST)
     @JoinColumn(name = "person_id", nullable = false, unique = true)
     private Person person;
 

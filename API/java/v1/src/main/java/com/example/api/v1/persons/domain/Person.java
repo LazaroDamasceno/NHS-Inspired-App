@@ -4,7 +4,6 @@ import com.example.api.v1.persons.valueobjects.*;
 import jakarta.persistence.*;
 import org.hibernate.annotations.Audited;
 
-import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.UUID;

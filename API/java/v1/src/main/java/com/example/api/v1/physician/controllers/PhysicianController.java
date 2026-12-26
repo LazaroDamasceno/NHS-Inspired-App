@@ -5,7 +5,6 @@ import com.example.api.v1.physician.dtos.PhysicianRegistrationRequest;
 import com.example.api.v1.physician.services.PhysicianRegistrationService;
 import com.example.api.v1.physician.services.PhysicianRetrievalService;
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -28,7 +27,8 @@ public class PhysicianController {
     }
 
     @Operation(
-            summary = "Registers a new physician."
+            summary = "Registers a new physician.",
+            tags = "POST"
     )
     @PostMapping
     public ResponseEntity<Physician> register(@RequestBody PhysicianRegistrationRequest request) {
@@ -37,7 +37,8 @@ public class PhysicianController {
     }
 
     @Operation(
-            summary = "Retrieves all physicians."
+            summary = "Retrieves all physicians.",
+            tags = "GET"
     )
     @GetMapping
     public List<Physician> getAll() {
@@ -45,7 +46,8 @@ public class PhysicianController {
     }
 
     @Operation(
-            summary = "Retrieves a physician by their database ID."
+            summary = "Retrieves a physician by their database ID.",
+            tags = "GET"
     )
     @GetMapping("all-by/{id}")
     public Physician getById(@PathVariable String id) {
@@ -53,7 +55,8 @@ public class PhysicianController {
     }
 
     @Operation(
-            summary = "Retrieves a physician by their GMC number."
+            summary = "Retrieves a physician by their GMC number.",
+            tags = "GET"
     )
     @GetMapping("all-by/{gmcNumber}")
     public Physician getByGmcNumber(@PathVariable String gmcNumber) {
