@@ -38,7 +38,7 @@ public class MedicalController {
         return retrievalService.getAll();
     }
 
-    @Operation(summary = "Retrieves a physician by their database ID.", tags = "GET")
+    @Operation(summary = "Retrieves a physician by their ID.", tags = "GET")
     @GetMapping("{id}")
     public Physician getById(@PathVariable String id) {
         return retrievalService.getById(id);
