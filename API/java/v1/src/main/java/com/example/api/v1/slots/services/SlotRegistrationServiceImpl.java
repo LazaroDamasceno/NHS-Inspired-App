@@ -6,7 +6,6 @@ import com.example.api.v1.exceptions.DuplicatedResourceException;
 import com.example.api.v1.exceptions.PastActionException;
 import com.example.api.v1.physicians.domain.Physician;
 import com.example.api.v1.physicians.services.MedicalRetrievalService;
-import com.example.api.v1.physicians.valueobjects.GmcNumber;
 import com.example.api.v1.slots.domain.DentalSlot;
 import com.example.api.v1.slots.domain.MedicalSlot;
 import com.example.api.v1.slots.dtos.SlotRegistrationRequest;
