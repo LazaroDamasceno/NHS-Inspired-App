@@ -1,7 +1,6 @@
 package com.example.api.v1.slots.domain;
 
 import com.example.api.v1.dentists.domain.Dentist;
-import com.example.api.v1.Status;
 import jakarta.persistence.*;
 
 import java.time.Instant;
@@ -21,12 +20,12 @@ public class DentalSlot extends Slot {
     private DentalSlot(
             UUID id,
             LocalDateTime scheduledAt,
-            Status status,
+            SlotStatus slotStatus,
             Instant modifiedAt,
             Instant createdAt,
             Dentist dentist
     ) {
-        super(id, scheduledAt, status, modifiedAt, createdAt);
+        super(id, scheduledAt, slotStatus, modifiedAt, createdAt);
         this.dentist = dentist;
     }
 
@@ -37,7 +36,7 @@ public class DentalSlot extends Slot {
         return new DentalSlot(
                 UUID.randomUUID(),
                 scheduledAt,
-                Status.SCHEDULED,
+                SlotStatus.RESERVED,
                 null,
                 Instant.now(),
                 dentist

@@ -16,7 +16,7 @@ public interface MedicalSlotRepository extends JpaRepository<MedicalSlot, UUID> 
             FROM MedicalSlot ms
             WHERE ms.physician.gmcNumber = :gmcNumber
                 AND ms.scheduledAt = :scheduledAt
-                AND ms.status = "SCHEDULED"
+                AND ms.slotStatus = "RESERVED"
     """)
     Optional<MedicalSlot> findActiveSlotByPhysicianAndScheduledAt(
             @Param("gmcNumber") String gmcNumber,

@@ -16,7 +16,7 @@ public interface DentalSlotRepository extends JpaRepository<DentalSlot, UUID> {
             FROM DentalSlot ms
             WHERE ms.dentist.gdcNumber = :gdcNumber
                 AND ms.scheduledAt = :scheduledAt
-                AND ms.status = "SCHEDULED"
+                AND ms.slotStatus = "RESERVED"
     """)
     Optional<DentalSlot> findActiveSlotByDentistAndScheduledAt(
             @Param("gdcNumber") String gdcNumber,

@@ -1,6 +1,5 @@
 package com.example.api.v1.slots.domain;
 
-import com.example.api.v1.Status;
 import jakarta.persistence.*;
 
 import java.time.Instant;
@@ -18,7 +17,7 @@ public abstract class Slot {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    protected Status status;
+    protected SlotStatus status;
 
     @Column(name = "modified_at")
     protected Instant modifiedAt;
@@ -31,7 +30,7 @@ public abstract class Slot {
     protected Slot(
             UUID id,
             LocalDateTime scheduledAt,
-            Status status,
+            SlotStatus status,
             Instant modifiedAt,
             Instant createdAt
     ) {
@@ -50,7 +49,7 @@ public abstract class Slot {
         return scheduledAt;
     }
 
-    public Status getStatus() {
+    public SlotStatus getStatus() {
         return status;
     }
 
