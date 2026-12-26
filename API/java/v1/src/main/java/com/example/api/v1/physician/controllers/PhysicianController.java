@@ -6,6 +6,7 @@ import com.example.api.v1.physician.services.PhysicianRegistrationService;
 import com.example.api.v1.physician.services.PhysicianRetrievalService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -32,7 +33,7 @@ public class PhysicianController {
     @PostMapping
     public ResponseEntity<Physician> register(@RequestBody PhysicianRegistrationRequest request) {
         var response = registrationService.register(request);
-        return ResponseEntity.ok(response);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @Operation(
