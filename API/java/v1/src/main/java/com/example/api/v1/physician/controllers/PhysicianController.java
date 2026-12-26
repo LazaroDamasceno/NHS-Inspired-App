@@ -4,6 +4,8 @@ import com.example.api.v1.physician.domain.Physician;
 import com.example.api.v1.physician.dtos.PhysicianRegistrationRequest;
 import com.example.api.v1.physician.services.PhysicianRegistrationService;
 import com.example.api.v1.physician.services.PhysicianRetrievalService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -24,22 +26,34 @@ public class PhysicianController {
         this.retrievalService = retrievalService;
     }
 
+    @Operation(
+            summary = "Registers a new physician."
+    )
     @PostMapping
     public ResponseEntity<Physician> register(@RequestBody PhysicianRegistrationRequest request) {
         var response = registrationService.register(request);
         return ResponseEntity.ok(response);
     }
 
+    @Operation(
+            summary = "Retrieves all physicians."
+    )
     @GetMapping
     public List<Physician> getAll() {
         return retrievalService.getAll();
     }
 
+    @Operation(
+            summary = "Retrieves a physician by their database ID."
+    )
     @GetMapping("all-by/{id}")
     public Physician getById(@PathVariable String id) {
         return retrievalService.getById(id);
     }
 
+    @Operation(
+            summary = "Retrieves a physician by their GMC number."
+    )
     @GetMapping("all-by/{gmcNumber}")
     public Physician getByGmcNumber(@PathVariable String gmcNumber) {
         return retrievalService.getByGmcNumber(gmcNumber);
